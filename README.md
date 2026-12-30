@@ -1,16 +1,41 @@
-# React + Vite
+# BidBlaze — Real-Time Crypto Auction Game (Frontend)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BidBlaze is a real-time, last-bidder-wins crypto auction game. Players join a live game room, place small bids against a countdown timer that resets with each bid, and the last bidder when the timer runs out wins the round.
 
-Currently, two official plugins are available:
+**Live app:** https://bidblaze-app.vercel.app
+**Backend:** [bidblaze-server](https://github.com/Emmacapella/bidblaze-server) — Node.js / Express / Socket.IO game server
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- **Live game rooms** — lobby and game-room views with real-time bidding, countdown timer, bid history and round results pushed over Socket.IO
+- **Two ways to sign in** — email account with OTP verification (including password-reset OTP), or wallet login via Privy
+- **Wallet vault** — balance and credits view, deposits from BNB Smart Chain, Ethereum and Base (connected-wallet or by transaction hash), withdrawal requests and deposit/withdrawal history
+- **Global chat** — live chat with message history, shared across players
+- **Referrals** — personal referral code and referred-user tracking
+- **Profile** — username editing and account balance at a glance
+- **In-app help** — How to Play, FAQ and Terms covering the auction rules (timer reset per bid, last-bidder-wins, refund when a round has a single bidder)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the ESLint configuration
+- React 18 + Vite
+- React Router
+- Socket.IO client (real-time game, chat, balance and history events)
+- Privy for wallet authentication; ethers / viem / thirdweb for chain interaction
+- Deployed on Vercel
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How it fits together
+
+This repo is the browser client. It talks to the BidBlaze server over Socket.IO: the client emits actions such as placing a bid, sending chat, verifying a deposit or requesting a withdrawal, and the server pushes back game state, balance updates, chat messages and transaction history in real time. Authentication, game logic, balances and persistence live server-side — see [bidblaze-server](https://github.com/Emmacapella/bidblaze-server).
+
+## Running locally
+
+```bash
+npm install
+npm run dev
+```
+
+You will also need the BidBlaze server running (or pointed at a deployed instance) for live game, chat and account features.
+
+## Author
+
+Built by [Emmanuel Akinrinola](https://github.com/Emmacapella) — full-stack developer (Next.js, TypeScript, React, Node.js, Supabase) and product tester, Ila Orangun, Nigeria.
